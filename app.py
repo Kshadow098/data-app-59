@@ -8,6 +8,7 @@ st.header("Analisis de anuncios de ventas de autos")
 
 tabla_check = st.checkbox("mostrar datos")
 hist_check = st.checkbox("mostrar histograma")
+disp_check = st.checkbox("mostrar grafico de dispersión")
 
 if tabla_check:
     st.write("EDA: tabla de datos")
@@ -30,4 +31,11 @@ if hist_check:
     
     hist = px.histogram(hist_fil["odometer"])
     st.plotly_chart(hist)
+
+
+if disp_check:
+    fig = px.scatter(datos, x="odometer", y="price")
+    st.plotly_chart(fig)
+
+
 
